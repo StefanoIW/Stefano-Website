@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0f19;
+  --background-elevated: rgba(17, 24, 39, 0.72);
+  --foreground: #f5f7fb;
+  --muted: #95a3be;
+  --border: rgba(148, 163, 184, 0.16);
+  --accent-start: #76a7ff;
+  --accent-end: #8b7dff;
+  --card-shadow: 0 24px 80px rgba(5, 10, 25, 0.45);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Aptos", "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Aptos Display", "Trebuchet MS", "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
+  background-image:
+    radial-gradient(circle at top, rgba(118, 167, 255, 0.14), transparent 28%),
+    radial-gradient(circle at 85% 15%, rgba(139, 125, 255, 0.18), transparent 24%),
+    linear-gradient(180deg, #0b0f19 0%, #090d16 55%, #0b1020 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 140px 140px;
+  mask-image: radial-gradient(circle at center, black, transparent 85%);
+}
+
+::selection {
+  background: rgba(118, 167, 255, 0.28);
+  color: #ffffff;
+}
+
+a,
+button,
+input,
+textarea {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.38));
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+
+.accent-ring {
+  position: relative;
+}
+
+.accent-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(118, 167, 255, 0.5), rgba(139, 125, 255, 0.3));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #eef4ff 15%, #adc9ff 50%, #b6abff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.animated-orb {
+  animation: float-orb 16s ease-in-out infinite;
+}
+
+.animated-orb-delayed {
+  animation: float-orb 20s ease-in-out infinite reverse;
+}
+
+.animated-grid {
+  animation: gradient-shift 18s ease-in-out infinite;
+}
+
+@keyframes float-orb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.04);
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -24px, 0) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animated-orb,
+  .animated-orb-delayed,
+  .animated-grid {
+    animation: none;
+  }
 }
